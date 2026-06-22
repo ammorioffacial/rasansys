@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Rasan | Promoter</title>
+<style>
+  :root {
+    --rasan-navy: #102a4c;
+    --rasan-navy-dark: #0b1e38;
+    --rasan-navy-light: #1c3f6e;
+    --sky: #eaf4fb;
+    --sky-mid: #d8ecf8;
+    --ink: #16243a;
+    --muted: #6b7889;
+    --ok: #1f9d55;
+    --danger: #d23b3b;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background: var(--sky);
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    padding-bottom: 32px;
+  }
+
+  /* ===================== Header ===================== */
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(16, 42, 76, 0.06);
+  }
+
+  .app-header img {
+    width: 34px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .greeting {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .greeting .hello {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .greeting .name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--rasan-navy);
+  }
+
+  /* ===================== Layout ===================== */
+  main {
+    padding: 14px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(16, 42, 76, 0.08);
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--rasan-navy);
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .card-title .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rasan-navy-light);
+  }
+
+  /* ===================== Check-in Card ===================== */
+  .checkin-card {
+    background: linear-gradient(135deg, var(--rasan-navy-light) 0%, var(--rasan-navy) 100%);
+    color: #fff;
+  }
+
+  .checkin-card .card-title { color: #fff; }
+  .checkin-card .card-title .dot { background: #9fd8ff; }
+
+  .gps-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .gps-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .gps-badge .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: pulse 1.6s infinite;
+  }
+
+  .gps-badge.searching .pulse {
+    background: #fbbf24;
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+
+  .market-select {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%23102a4c' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+  }
+
+  .checkin-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* ===================== Sales Entry ===================== */
+  .item-row {
+    display: grid;
+    grid-template-columns: 1fr 78px 36px;
+    gap: 8px;
+    align-items: start;
+    margin-bottom: 10px;
+  }
+
+  .item-row .field-wrap { position: relative; }
+
+  .item-search {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #e1e8f0;
+    background: var(--sky);
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .item-search:focus {
+    outline: none;
+    border-color: var(--rasan-navy-light);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(16, 42, 76, 0.12);
+  }
+
+  .item-options {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(16, 42, 76, 0.18);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 20;
+    display: none;
+    border: 1px solid #eef2f7;
+  }
+
+  .item-options.open { display: block; }
+
+  .item-options .opt {
+    padding: 11px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f6fa;
+  }
+
+  .item-options .opt:last-child { border-bottom: none; }
+  .item-options .opt:hover,
+  .item-options .opt.active { background: var(--sky); }
+
+  .item-options .opt .price {
+    float: right;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .qty-input {
+    width: 100%;
+    padding: 12px 10px;
+    border-radius: 14px;
+    border: 1px solid #e1e8f0;
+    background: var(--sky);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .qty-input:focus {
+    outline: none;
+    border-color: var(--rasan-navy-light);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(16, 42, 76, 0.12);
+  }
+
+  .remove-row-btn {
+    width: 36px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: #fdeaea;
+    color: var(--danger);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-item-btn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 13px;
+    border: 1.5px dashed var(--rasan-navy-light);
+    border-radius: 14px;
+    background: var(--sky);
+    color: var(--rasan-navy);
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+
+  .add-item-btn:active { background: var(--sky-mid); }
+
+  .notes-input {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #e1e8f0;
+    background: var(--sky);
+    font-size: 14px;
+    resize: none;
+    color: var(--ink);
+    font-family: inherit;
+  }
+
+  .notes-input:focus {
+    outline: none;
+    border-color: var(--rasan-navy-light);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(16, 42, 76, 0.12);
+  }
+
+  /* ===================== Tasting Campaign ===================== */
+  .tasting-card {
+    background: linear-gradient(160deg, #ffffff 0%, var(--sky) 100%);
+    text-align: center;
+  }
+
+  .tasting-card .card-title { justify-content: center; }
+
+  .tasting-count {
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--rasan-navy);
+    line-height: 1;
+    margin: 6px 0 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .tasting-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .tasting-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(16, 42, 76, 0.25);
+    transition: transform 0.1s ease;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .tasting-btn:active { transform: scale(0.92); }
+
+  .tasting-btn.minus {
+    background: linear-gradient(135deg, #c94f4f, #a93333);
+    box-shadow: 0 10px 22px rgba(169, 51, 51, 0.3);
+  }
+
+  .tasting-btn.plus {
+    background: linear-gradient(135deg, var(--rasan-navy-light), var(--rasan-navy));
+  }
+
+  /* ===================== Submit ===================== */
+  .submit-bar {
+    padding: 14px;
+    max-width: 480px;
+    margin: 4px auto 0;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--rasan-navy-light) 0%, var(--rasan-navy) 60%, var(--rasan-navy-dark) 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(16, 42, 76, 0.35);
+  }
+
+  .submit-btn:active { transform: translateY(1px); }
+
+  /* ===================== Larger screens ===================== */
+  @media (min-width: 600px) {
+    main, .submit-bar { max-width: 520px; }
+    .tasting-btn { width: 80px; height: 80px; font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="app-header">
+    <img src="logo.png" alt="Rasan" />
+    <div class="greeting">
+      <span class="hello">Welcome back,</span>
+      <span class="name" id="promoterName">Layla Al-Saud</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Market Check-in -->
+    <section class="card checkin-card">
+      <div class="card-title"><span class="dot"></span> Market Check-in</div>
+
+      <div class="gps-row">
+        <span class="gps-badge" id="gpsBadge">
+          <span class="pulse"></span>
+          <span id="gpsText">Location locked</span>
+        </span>
+      </div>
+
+      <select class="market-select" id="marketSelect">
+        <option value="">Select a market…</option>
+        <option value="m1">Al Nakheel Central Market</option>
+        <option value="m2">Riyadh Park Mall</option>
+        <option value="m3">Jeddah Corniche Souq</option>
+        <option value="m4">Dammam Family Market</option>
+      </select>
+
+      <div class="checkin-meta">
+        <span id="checkinTime">Checked in at 10:42 AM</span>
+        <span id="checkinCoords">24.7136, 46.6753</span>
+      </div>
+    </section>
+
+    <!-- Sales Entry -->
+    <section class="card">
+      <div class="card-title"><span class="dot"></span> Sales Entry</div>
+      <div id="itemRows"></div>
+      <button type="button" class="add-item-btn" id="addItemBtn">+ Add Another Item</button>
+      <textarea class="notes-input" rows="2" placeholder="Notes for this visit (optional)"></textarea>
+    </section>
+
+    <!-- Tasting Campaign -->
+    <section class="card tasting-card">
+      <div class="card-title"><span class="dot"></span> Tasting Campaign</div>
+      <div class="tasting-count" id="tastingCount">0</div>
+      <div class="tasting-controls">
+        <button type="button" class="tasting-btn minus" id="tastingMinus" aria-label="Decrease tasting count">&minus;</button>
+        <button type="button" class="tasting-btn plus" id="tastingPlus" aria-label="Increase tasting count">+</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="submit-bar">
+    <button type="button" class="submit-btn" id="submitVisit">Save Visit</button>
+  </div>
+
+<script>
+  // ---------- Item catalog (placeholder data) ----------
+  const ITEMS = [
+    { id: "i1", name: "Rasan Mango Juice 250ml", price: 3.5 },
+    { id: "i2", name: "Rasan Orange Juice 250ml", price: 3.5 },
+    { id: "i3", name: "Rasan Date Bar", price: 2.0 },
+    { id: "i4", name: "Rasan Laban 500ml", price: 4.25 },
+    { id: "i5", name: "Rasan Honey 350g", price: 12.0 },
+    { id: "i6", name: "Rasan Olive Oil 500ml", price: 18.5 },
+    { id: "i7", name: "Rasan Date Syrup 400g", price: 9.0 },
+  ];
+
+  const itemRowsEl = document.getElementById("itemRows");
+  let rowCount = 0;
+
+  function createItemRow() {
+    rowCount += 1;
+    const rowId = `row-${rowCount}-${Date.now()}`;
+
+    const row = document.createElement("div");
+    row.className = "item-row";
+    row.dataset.rowId = rowId;
+    row.innerHTML = `
+      <div class="field-wrap">
+        <input type="text" class="item-search" placeholder="Search item…" autocomplete="off" data-item-id="" />
+        <div class="item-options"></div>
+      </div>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" class="qty-input" placeholder="Qty" min="0" />
+      <button type="button" class="remove-row-btn" aria-label="Remove item">&times;</button>
+    `;
+
+    const searchInput = row.querySelector(".item-search");
+    const optionsBox = row.querySelector(".item-options");
+    const removeBtn = row.querySelector(".remove-row-btn");
+
+    function renderOptions(filter = "") {
+      const matches = ITEMS.filter(it =>
+        it.name.toLowerCase().includes(filter.toLowerCase())
+      );
+      optionsBox.innerHTML = matches.length
+        ? matches.map(it =>
+            `<div class="opt" data-id="${it.id}" data-name="${it.name}">${it.name} <span class="price">SAR ${it.price.toFixed(2)}</span></div>`
+          ).join("")
+        : `<div class="opt" style="color:#9aa6b5;cursor:default;">No items found</div>`;
+    }
+
+    searchInput.addEventListener("focus", () => {
+      renderOptions(searchInput.value);
+      optionsBox.classList.add("open");
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchInput.dataset.itemId = "";
+      renderOptions(searchInput.value);
+      optionsBox.classList.add("open");
+    });
+
+    optionsBox.addEventListener("click", (e) => {
+      const opt = e.target.closest(".opt[data-id]");
+      if (!opt) return;
+      searchInput.value = opt.dataset.name;
+      searchInput.dataset.itemId = opt.dataset.id;
+      optionsBox.classList.remove("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!row.contains(e.target)) optionsBox.classList.remove("open");
+    });
+
+    removeBtn.addEventListener("click", () => {
+      if (itemRowsEl.children.length > 1) {
+        row.remove();
+      } else {
+        searchInput.value = "";
+        searchInput.dataset.itemId = "";
+        row.querySelector(".qty-input").value = "";
+      }
+    });
+
+    return row;
+  }
+
+  document.getElementById("addItemBtn").addEventListener("click", () => {
+    itemRowsEl.appendChild(createItemRow());
+  });
+
+  // seed with one row
+  itemRowsEl.appendChild(createItemRow());
+
+  // ---------- Tasting counter ----------
+  let tastingCount = 0;
+  const tastingCountEl = document.getElementById("tastingCount");
+
+  document.getElementById("tastingPlus").addEventListener("click", () => {
+    tastingCount += 1;
+    tastingCountEl.textContent = tastingCount;
+  });
+
+  document.getElementById("tastingMinus").addEventListener("click", () => {
+    tastingCount = Math.max(0, tastingCount - 1);
+    tastingCountEl.textContent = tastingCount;
+  });
+
+  // ---------- GPS status (demo) ----------
+  const gpsBadge = document.getElementById("gpsBadge");
+  const gpsText = document.getElementById("gpsText");
+
+  if ("geolocation" in navigator) {
+    gpsBadge.classList.add("searching");
+    gpsText.textContent = "Locating…";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsBadge.classList.remove("searching");
+        gpsText.textContent = "Location locked";
+        document.getElementById("checkinCoords").textContent =
+          `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+      },
+      () => {
+        gpsBadge.classList.remove("searching");
+        gpsText.textContent = "Location unavailable";
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  } else {
+    gpsText.textContent = "GPS not supported";
+  }
+
+  // ---------- Submit (demo) ----------
+  document.getElementById("submitVisit").addEventListener("click", () => {
+    const market = document.getElementById("marketSelect").value;
+    if (!market) {
+      alert("Please select a market before saving the visit.");
+      return;
+    }
+    alert("Visit saved (demo).");
+  });
+</script>
+
+</body>
+</html>
